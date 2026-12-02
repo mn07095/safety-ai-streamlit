@@ -38,7 +38,7 @@ html, body, .stApp, .stApp button, .stApp input, .stApp textarea, .stApp select,
 
 /* 위쪽 Streamlit 기본 줄·메뉴 숨김 (왼쪽 메뉴 여는 단추는 남김) */
 [data-testid="stDecoration"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"],
-[data-testid="stStatusWidget"], footer { display: none !important; }
+[data-testid="stStatusWidget"], [data-testid="stToolbarActions"], footer { display: none !important; }
 header[data-testid="stHeader"] { background: transparent; height: 3rem; }
 
 /* 본문 폭 */
