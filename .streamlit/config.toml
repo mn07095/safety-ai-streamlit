@@ -1,14 +1,13 @@
-# 사이트 색 설정 (이슈 #43 투표 결과: A 파랑)
-# 버튼과 진행 막대는 파란색, 왼쪽 메뉴는 연한 하늘색입니다.
-# 이 파일만 바꾸면 사이트 전체 색이 바뀌고, 화면 코드는 고치지 않아도 됩니다.
+# 사이트 색 설정 (새 디자인: ui.py와 같은 색)
+# 버튼·선택은 파란색, 입력 칸은 연한 회색, 왼쪽 메뉴는 흰색입니다.
 
 [theme]
 base = "light"
-primaryColor = "#1D4ED8"
+primaryColor = "#2B63D9"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F1F5FD"
-textColor = "#1F2937"
+secondaryBackgroundColor = "#F2F4F6"
+textColor = "#191F28"
 
 [theme.sidebar]
-backgroundColor = "#EAF1FB"
-secondaryBackgroundColor = "#FFFFFF"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F6"

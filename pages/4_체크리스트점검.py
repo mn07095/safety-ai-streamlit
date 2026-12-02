@@ -17,6 +17,9 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+import fieldai as AI
+import ui
+
 from ai.examples import load_example
 from pages.checklist_editor import SOURCE_OWN, reset_editor_state
 from report import checklist_sheet as CS
@@ -36,8 +39,7 @@ def use_example() -> None:
 
 
 st.set_page_config(page_title="4단계 체크리스트 점검", layout="centered")
-st.title("4 / 6 · 체크리스트 점검")
-st.progress(4 / 6)
+ui.step_header(4)  # 새 디자인: 6단계 진행 표시 + 단계 이름 (원래 제목·진행 막대 자리)
 st.write("3단계 체크리스트를 현장에서 하나씩 확인해 적합/부적합을 표시해요. 이 결과는 5단계 판정에 쓰여요.")
 
 checklist = st.session_state.get("체크리스트")
@@ -97,6 +99,27 @@ for row in checklist:
             label_visibility="collapsed",
         )
         row["메모"] = memo.strip()
+
+        # 새로 더함: 사진을 올리면 AI가 적합·부적합을 '제안'만 한다 (고르는 것은 사람)
+        with st.popover("사진으로 확인", icon=":material/photo_camera:"):
+            shot = st.file_uploader("점검 사진", type=["jpg", "jpeg", "png", "webp"], key=f"점검_사진_{number}_{row['항목']}",
+                                    help="얼굴이 나오지 않게 찍어 주세요.")
+            tip_key = f"점검_AI_{number}_{row['항목']}"
+            if shot and st.button("AI로 사진 보기", key=f"점검_AI버튼_{number}", icon=":material/auto_awesome:"):
+                try:
+                    with st.spinner("사진을 보는 중이에요…"):
+                        st.session_state[tip_key] = AI.check_photo(shot.getvalue(), row["항목"])
+                except AI.AiProblem as e:
+                    st.warning(str(e))
+            tip = st.session_state.get(tip_key)
+            if tip:
+                suggest = {"있음": "적합", "없음": "부적합"}.get(tip["answer"])
+                st.caption(f"AI가 본 것: {tip['sentence']}")
+                if suggest:
+                    st.button(f"제안대로 '{suggest}' 고르기", key=f"점검_제안_{number}",
+                              on_click=lambda k=f"점검_결과_{number}_{row['항목']}", v=suggest: st.session_state.__setitem__(k, v))
+                else:
+                    st.caption("사진으로는 판단하기 어려워요. 현장에서 직접 골라 주세요.")
         if row["결과"] == "부적합" and not row["메모"]:
             st.caption("부적합이면 무엇이 문제인지 메모를 남겨 주세요. 5단계 판정에 도움이 돼요.")
 

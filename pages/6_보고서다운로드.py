@@ -9,13 +9,15 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+import fieldapp as FA
+import ui
+
 from ai import judgment as J
 from ai.common import logger
 from report.excel import build_report
 
 st.set_page_config(page_title="6단계 보고서 다운로드", layout="centered")
-st.title("6 / 6 · 보고서 다운로드")
-st.progress(6 / 6)
+ui.step_header(6)  # 새 디자인: 6단계 진행 표시 + 단계 이름 (원래 제목·진행 막대 자리)
 # 이 단계에서 하는 일 (모든 단계 같은 자리: 제목·진행 막대 바로 아래 한 줄, 11/22 결정)
 st.write("지금까지의 결과를 위험성평가 보고서(엑셀)로 내려받아요. 인쇄해서 서명하고, 위험성평가 기록으로 3년 동안 보관해요.")
 
@@ -78,5 +80,20 @@ else:
         type="primary",
         width="stretch",
     )
+
+
+# ---------------- 평가 마치기 (새로 더함: 평가 뒤 현장 관리로 이어진다) ----------------
+st.divider()
+st.markdown("#### 평가 마치기")
+st.caption(
+    "마치면 이 평가가 '평가 기록'에 남아 언제든 엑셀을 다시 받을 수 있고, 높음(상)·중간(중) 위험요인은 "
+    "'조치 관리'에 기한(상 = 오늘, 중 = 7일 뒤)과 함께 들어가요. 기록은 이 브라우저에만 저장돼요."
+)
+if st.button("평가 마치고 조치 목록 만들기", type="primary", width="stretch", key="평가마치기"):
+    record = FA.finish_assessment()
+    fix = sum(1 for r in record["rows"] if r.get("판정") in ("상", "중"))
+    FA.clear_assessment(keep_site=True)
+    st.session_state["_toast"] = f"평가를 기록에 남겼어요. 고칠 것 {fix}개를 조치 목록에 넣었어요"
+    st.switch_page("pages/7_조치.py" if fix else "pages/10_평가기록.py")
 
 st.caption("AI 결과는 참고용 초안입니다. 최종 판단은 사업주와 안전 전문가가 확인하고 서명해 주세요.")

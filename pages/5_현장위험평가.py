@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+
+import ui
 from google.genai import types
 from PIL import Image, ImageOps
 
@@ -461,8 +463,7 @@ def render_result_table(rows: list[dict], photos: list | None = None) -> str:
 # ---------------- 화면 ----------------
 
 st.html(PAGE_STYLE)
-st.title("5 / 6 · 현장 위험 평가")
-st.progress(5 / 6)
+ui.step_header(5)  # 새 디자인: 6단계 진행 표시 + 단계 이름 (원래 제목·진행 막대 자리)
 # 이 단계에서 하는 일 (모든 단계 같은 자리: 제목·진행 막대 바로 아래 한 줄, 11/22 결정)
 st.write("사진이나 글로 현장의 위험을 찾아 높음(상)·중간(중)·낮음(하)으로 판정하고 대책을 정해요. 판정이 현장과 다르면 직접 고칠 수 있어요.")
 

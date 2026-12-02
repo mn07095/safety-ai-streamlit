@@ -8,14 +8,16 @@ ai/other_laws.py) → ③ 다른 법령 찾아보기(법제처 Open API 검색)
 
 import streamlit as st
 
+import fieldai as AI
+import ui
+
 from ai.common import logger
 from ai import law_api
 from ai import other_laws as OL
 from ai.laws import _keywords, unmatched_tasks, article_label, duty_notice, laws_for, load_laws
 
 st.set_page_config(page_title="2단계 관련 법령", layout="centered")
-st.title("2 / 6 · 관련 법령")
-st.progress(2 / 6)
+ui.step_header(2)  # 새 디자인: 6단계 진행 표시 + 단계 이름 (원래 제목·진행 막대 자리)
 # 이 단계에서 하는 일 (모든 단계 같은 자리: 제목·진행 막대 바로 아래 한 줄, 11/22 결정)
 st.write("우리 사업장에 적용되는 법령과 위험성평가 의무를 확인해요. 여기 나온 조항이 3단계 체크리스트와 5단계 판정의 근거가 돼요.")
 
@@ -82,6 +84,22 @@ if rows:
     if any(r["관련"] for r in rows):
         st.caption("⭐ 표시는 입력한 주요 작업과 낱말이 겹치는 조항이에요.")
     law_table(rows, with_task=True)
+
+    # ---- 새로 더함: AI가 우리 작업(하는 일·설비·물질)에 맞는 조항을 위 목록 안에서만 고른다 ----
+    sign = repr(site.get("작업상세") or site["주요작업"])
+    picked = st.session_state.get("법령_AI추천")
+    if picked and picked.get("sign") == sign:
+        st.markdown(f"**AI가 고른 우리 작업 조항 {len(picked['picks'])}개** · 위 목록 안에서만 골라요")
+        ui.rows([{"t": p["label"], "s": f"{p['task']} · {p['why']}"} for p in picked["picks"]]
+                or [{"t": "딱 맞는 조항을 고르지 못했어요. 위 ⭐ 표시를 참고해 주세요."}])
+    elif st.button("AI로 우리 작업에 맞는 조항 고르기", icon=":material/auto_awesome:",
+                   help="1단계에 적은 하는 일·설비·물질까지 보고 위 표에서 해당하는 조항만 골라요. 조문을 새로 만들지 않아요."):
+        try:
+            with st.spinner("조항을 고르는 중이에요…"):
+                st.session_state["법령_AI추천"] = {"sign": sign, "picks": AI.pick_laws(site)}
+            st.rerun()
+        except AI.AiProblem as e:
+            st.warning(str(e))
 else:
     st.info(f"'{site['업종']}'의 법령 자료는 아직 준비 중이에요. 아래 공통 법령을 참고해 주세요.")
 

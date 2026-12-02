@@ -11,6 +11,8 @@ import copy
 
 import streamlit as st
 
+import ui
+
 from ai import tasks as TK
 from ai import other_laws as OL
 from report import checklist_sheet as CS
@@ -50,8 +52,7 @@ def use_example() -> None:
     reset_editor_state()
 
 st.set_page_config(page_title="3단계 체크리스트 만들기", layout="centered")
-st.title("3 / 6 · 체크리스트 만들기")
-st.progress(3 / 6)
+ui.step_header(3)  # 새 디자인: 6단계 진행 표시 + 단계 이름 (원래 제목·진행 막대 자리)
 # 이 단계에서 하는 일 (모든 단계 같은 자리: 제목·진행 막대 바로 아래 한 줄, 11/22 결정)
 st.write("AI가 우리 작업에 맞는 안전 체크리스트를 만들어요. 항목은 고치거나 더할 수 있고, 4단계에서 현장을 돌며 하나씩 확인해요.")
 

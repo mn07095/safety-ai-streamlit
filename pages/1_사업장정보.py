@@ -8,14 +8,15 @@
 
 import streamlit as st
 
+import ui
+
 from ai import interview as IV
 from ai import tasks as TK
 from ai.checklist import list_industries
 from ai.common import logger
 
 st.set_page_config(page_title="1단계 사업장 정보", layout="centered")
-st.title("1 / 6 · 사업장 정보")
-st.progress(1 / 6)
+ui.step_header(1)  # 새 디자인: 6단계 진행 표시 + 단계 이름 (원래 제목·진행 막대 자리)
 st.write("사업장에 대해 알려 주세요. 이 정보로 관련 법령과 체크리스트를 찾아요.")
 
 # 이미 입력한 적이 있으면 그 값을 다시 보여준다 (다른 단계에 갔다 와도 지워지지 않게)
