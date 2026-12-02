@@ -51,15 +51,18 @@ with st.sidebar:
     if st.button("처음부터 다시", icon=":material/restart_alt:", type="tertiary", key="side_reset"):
         reset.dialog()
 
-# 휴대폰 아래 메뉴 (컴퓨터에서는 숨김)
+# 휴대폰 아래 메뉴 (컴퓨터에서는 숨김). 지금 화면의 칸은 key 끝에 _on을 붙여 파랗게 보이게 한다.
+step_now = STEP_PAGES[FA.current_step() - 1]
+current = nav.url_path
 with st.container(key="ra_tabbar", horizontal=True):
-    step_now = STEP_PAGES[FA.current_step() - 1]
-    for col, (page, label, icon) in zip(
+    for i, (col, (page, label, icon)) in enumerate(zip(
         st.columns(5),
         [(HOME, "홈", ":material/home:"), (step_now, "평가", ":material/assignment:"),
          (ACTIONS, "조치", ":material/build:"), (TBM, "TBM", ":material/groups:"),
          (RECORDS, "기록", ":material/folder_open:")],
-    ):
-        col.page_link(page, label=label, icon=icon)
+    )):
+        on = page.url_path == current or (label == "평가" and current in [p.url_path for p in STEP_PAGES])
+        with col.container(key=f"ra_tab{i}{'_on' if on else ''}"):
+            st.page_link(page, label=label, icon=icon)
 
 nav.run()

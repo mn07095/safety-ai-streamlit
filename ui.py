@@ -38,7 +38,7 @@ html, body, .stApp, .stApp button, .stApp input, .stApp textarea, .stApp select,
 
 /* 위쪽 Streamlit 기본 줄·메뉴 숨김 (왼쪽 메뉴 여는 단추는 남김) */
 [data-testid="stDecoration"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"],
-[data-testid="stStatusWidget"], [data-testid="stToolbarActions"], footer { display: none !important; }
+[data-testid="stStatusWidget"], [data-testid="stToolbarActions"], [data-testid="stToolbarActionButton"], [data-testid="stBaseButton-header"], footer { display: none !important; }
 header[data-testid="stHeader"] { background: transparent; height: 3rem; }
 
 /* 본문 폭 */
@@ -174,7 +174,6 @@ hr { border-color: var(--ra-line) !important; margin: 1.6rem 0 !important; }
 .ra-steptop .k { color: var(--ra-blue); font-weight: 700; }
 .ra-h1 { margin: 6px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; color: var(--ra-text); }
 @media (max-width: 640px) {
-  header[data-testid="stHeader"] { background: rgba(255,255,255,.94); backdrop-filter: blur(6px); }
   .ra-steps .lb { display: none; }
   .ra-steps .cur .lb { display: none; }
   .ra-h1 { font-size: 23px; }
@@ -230,20 +229,30 @@ hr { border-color: var(--ra-line) !important; margin: 1.6rem 0 !important; }
 
 .st-key-ra_bridge { position: absolute !important; width: 0; height: 0; overflow: hidden; }
 
-/* 휴대폰 아래 메뉴 */
+/* 휴대폰 아래 메뉴: Streamlit 무료 배포가 맨 아래에 'Hosted with Streamlit' 막대(약 44px)를 덮어 그려서,
+   메뉴 단추는 그 막대 바로 위에 놓는다 (메뉴 판은 화면 끝까지 흰색) */
 .st-key-ra_tabbar { display: none !important; }
 @media (max-width: 640px) {
   .st-key-ra_tabbar {
     display: flex !important; position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; background: #fff;
-    border-top: 1px solid var(--ra-line); padding: 4px 6px calc(4px + env(safe-area-inset-bottom)) !important; gap: 0 !important;
+    border-top: 1px solid var(--ra-line); gap: 0 !important;
+    padding: 2px 6px calc(46px + env(safe-area-inset-bottom)) !important;
   }
-  .st-key-ra_tabbar [data-testid="stHorizontalBlock"] { gap: 0 !important; flex-wrap: nowrap !important; }
+  [data-testid="stMain"] [data-testid="stMainBlockContainer"] { padding-bottom: 140px !important; }
+  header[data-testid="stHeader"] { background: rgba(255,255,255,.94); }
+  .st-key-ra_tabbar [data-testid="stHorizontalBlock"] { gap: 0 !important; flex-wrap: nowrap !important; width: 100%; }
   .st-key-ra_tabbar [data-testid="stColumn"] { min-width: 0 !important; flex: 1 1 0 !important; width: auto !important; }
-  .st-key-ra_tabbar [data-testid="stPageLink"] a { flex-direction: column; justify-content: center; gap: 0; padding: 6px 0; min-height: 52px; }
-  .st-key-ra_tabbar [data-testid="stPageLink"] a p { font-size: 11px !important; color: var(--ra-text-3) !important; font-weight: 500; }
-  .st-key-ra_tabbar [data-testid="stPageLink"] a span[data-testid="stIconMaterial"] { color: var(--ra-text-4); font-size: 22px; }
-  .st-key-ra_tabbar [data-testid="stPageLink-NavLink"][aria-current="page"] p,
-  .st-key-ra_tabbar [data-testid="stPageLink"] a[aria-current="page"] p { color: var(--ra-blue) !important; font-weight: 700; }
+  .st-key-ra_tabbar [data-testid="stColumn"] [data-testid="stVerticalBlock"] { align-items: stretch !important; }
+  .st-key-ra_tabbar [data-testid="stElementContainer"], .st-key-ra_tabbar [data-testid="stPageLink"], .st-key-ra_tabbar [data-testid="stPageLink"] > div { width: 100% !important; }
+  .st-key-ra_tabbar [data-testid="stPageLink"] a {
+    display: flex !important; width: 100% !important; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 4px 0; min-height: 52px; margin: 0; background: transparent !important; border-radius: 0;
+  }
+  .st-key-ra_tabbar [data-testid="stPageLink"] a p { font-size: 11px !important; color: var(--ra-text-3) !important; font-weight: 500; line-height: 1.2; margin: 0; }
+  .st-key-ra_tabbar [data-testid="stPageLink"] a span[data-testid="stIconMaterial"] { color: var(--ra-text-4) !important; font-size: 24px !important; margin: 0 !important; }
+  .st-key-ra_tabbar [class*="_on"] [data-testid="stPageLink"] a p,
+  .st-key-ra_tabbar [class*="_on"] [data-testid="stPageLink"] a span[data-testid="stIconMaterial"] { color: var(--ra-blue) !important; font-weight: 700; }
+}
 }
 """
 
