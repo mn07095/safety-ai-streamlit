@@ -48,7 +48,9 @@ langs = st.multiselect("외국인 근로자 언어", list(AI.LANGS), default=sav
                        format_func=lambda c: AI.LANGS[c], key=f"tbm_langs_{key}",
                        help="고르면 근로자 화면에서 그 언어로 볼 수 있어요. AI 번역이라 참고용이에요.")
 
-translations = dict(saved.get("translations", {}))
+# 번역은 '저장'을 누르는 다음 실행까지 남아 있어야 하므로 세션에 날짜별로 보관한다
+fresh_key = f"tbm_translations_{key}"
+translations = {**saved.get("translations", {}), **st.session_state.get(fresh_key, {})}
 if langs and cautions:
     stale = [c for c in langs if translations.get(c, {}).get("src") != cautions]
     if stale and st.button(f"AI로 번역하기 ({', '.join(AI.LANGS[c] for c in stale)})", icon=":material/translate:"):
@@ -56,6 +58,7 @@ if langs and cautions:
             with st.spinner("번역하는 중이에요…"):
                 for c in stale:
                     translations[c] = {"src": cautions, "texts": AI.translate(cautions, c)}
+                    st.session_state.setdefault(fresh_key, {})[c] = translations[c]
         except AI.AiProblem as e:
             st.warning(str(e))
     for c in langs:
@@ -69,7 +72,8 @@ if st.button("저장", type="primary", width="stretch", key=f"tbm_save_{key}"):
         st.warning("오늘 작업이나 조심할 것을 하나 이상 적어 주세요.")
     else:
         tbm = {"work": work.strip(), "cautions": cautions, "count": int(workers), "languages": langs,
-               "translations": {c: v for c, v in translations.items() if c in langs}, "savedAt": FA.now_text()}
+               "translations": {c: v for c, v in translations.items() if c in langs and v.get("src") == cautions},
+               "savedAt": FA.now_text()}
         data["tbm"][key] = tbm
         FA.push_tbm(key, tbm)
         st.session_state["_toast"] = "TBM 일지를 저장했어요" + (" · 근로자 화면에도 보여요" if data["siteCode"] else "")
