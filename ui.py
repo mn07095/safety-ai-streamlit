@@ -229,6 +229,31 @@ hr { border-color: var(--ra-line) !important; margin: 1.6rem 0 !important; }
 
 .st-key-ra_bridge { position: absolute !important; width: 0; height: 0; overflow: hidden; }
 
+/* 사이드바 여는 >> 버튼을 '메뉴' 버튼으로 */
+[data-testid="stExpandSidebarButton"] {
+  width: auto !important; height: 36px !important; min-height: 36px !important; margin-top: 6px !important;
+  padding: 0 12px 0 10px !important; gap: 7px;
+  display: inline-flex !important; align-items: center; border-radius: 8px !important;
+  background: var(--ra-fill) !important; color: var(--ra-text) !important;
+}
+[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] {
+  font-size: 0 !important; width: 16px !important; height: 12px !important; color: var(--ra-text) !important;
+  background:
+    linear-gradient(currentColor, currentColor) top / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
+}
+[data-testid="stExpandSidebarButton"]::after { content: "메뉴"; font-size: 14px; font-weight: 600; line-height: 1; color: var(--ra-text); }
+/* 메뉴 안 << 버튼은 '× 닫기'로 */
+[data-testid="stSidebarCollapseButton"] button {
+  width: auto !important; height: 36px !important; min-height: 36px !important; margin-top: 6px !important;
+  padding: 0 10px !important; gap: 4px; display: inline-flex !important; align-items: center;
+  border-radius: 8px !important; color: var(--ra-text-2) !important;
+}
+[data-testid="stSidebarCollapseButton"] button > span { display: none !important; }
+[data-testid="stSidebarCollapseButton"] button::before { content: "×"; font-size: 22px; line-height: 1; font-weight: 400; }
+[data-testid="stSidebarCollapseButton"] button::after { content: "닫기"; font-size: 14px; font-weight: 600; line-height: 1; }
+
 /* 휴대폰 아래 메뉴: Streamlit 무료 배포가 맨 아래에 'Hosted with Streamlit' 막대(약 44px)를 덮어 그려서,
    메뉴 단추는 그 막대 바로 위에 놓는다 (메뉴 판은 화면 끝까지 흰색) */
 .st-key-ra_tabbar { display: none !important; }
